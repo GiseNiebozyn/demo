@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Euca Troncos - Troncos Mecanizados & Construcción Ecológica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-euca {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1510627489930-0c1b0ba04d87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .wood-texture {
+            background-color: #fdfaf6;
+            background-image: url("https://www.transparenttextures.com/patterns/wood-pattern.png");
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+        }
+        .mobile-menu-overlay.active {
+            display: block;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-btn {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .euca-logo-svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .eco-badge {
+            background: linear-gradient(135deg, #166534 0%, #15803d 100%);
+        }
+
+        .img-overlay-card {
+            background: linear-gradient(to top, rgba(44, 30, 20, 0.9) 0%, rgba(44, 30, 20, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-[#2c1e14]/95 backdrop-blur-sm shadow-xl text-white border-b border-amber-900/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="shrink-0">
+                        <svg class="euca-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="45" r="18" stroke="#f59e0b" stroke-width="3"/>
+                            <circle cx="50" cy="45" r="12" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="2 4"/>
+                            <circle cx="50" cy="45" r="4" fill="#f59e0b"/>
+                            <circle cx="35" cy="72" r="15" stroke="#f59e0b" stroke-width="3" opacity="0.8"/>
+                            <circle cx="35" cy="72" r="2" fill="#f59e0b" opacity="0.8"/>
+                            <circle cx="65" cy="72" r="15" stroke="#f59e0b" stroke-width="3" opacity="0.8"/>
+                            <circle cx="65" cy="72" r="2" fill="#f59e0b" opacity="0.8"/>
+                            <path d="M50 25 L50 10" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xl md:text-2xl font-bold tracking-tight block leading-none">EUCA TRONCOS</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-semibold">Ecológicos • Desde 2013</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 font-medium items-center">
+                    <a href="#inicio" class="hover:text-amber-500 transition">Inicio</a>
+                    <a href="#sostenibilidad" class="hover:text-amber-500 transition">Eco-Sustentable</a>
+                    <a href="#servicios" class="hover:text-amber-500 transition">Productos</a>
+                    <a href="#construccion" class="hover:text-amber-500 transition">Obras</a>
+                    <a href="#contacto" class="bg-amber-600 text-white px-6 py-2 rounded-md hover:bg-amber-700 transition">Presupuesto</a>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-amber-500 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu-overlay md:hidden bg-[#2c1e14] border-t border-stone-700 px-4 py-8 space-y-6">
+            <a href="#inicio" class="block text-xl">Inicio</a>
+            <a href="#sostenibilidad" class="block text-xl">Sostenibilidad</a>
+            <a href="#servicios" class="block text-xl">Troncos Mecanizados</a>
+            <a href="#construccion" class="block text-xl">Construcciones</a>
+            <a href="#contacto" class="block text-xl text-amber-500 font-bold">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- Botón WhatsApp -->
+    <a href="https://wa.me/5434511122233" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition-transform float-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Hero -->
+    <header id="inicio" class="hero-euca min-h-screen flex items-center justify-center text-center text-white px-4 relative">
+        <div class="max-w-4xl z-10">
+            <div class="inline-flex items-center space-x-2 eco-badge px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6 shadow-lg border border-white/20">
+                <i class="fas fa-leaf text-green-300"></i>
+                <span>Madera de Montes Renovables</span>
+            </div>
+            <h1 class="text-5xl md:text-8xl font-bold mb-6 drop-shadow-lg leading-tight">Naturaleza en cada veta</h1>
+            <p class="text-xl md:text-2xl mb-10 text-stone-100 font-light drop-shadow-md">Cabañas ecológicas y troncos mecanizados con un compromiso inquebrantable por el medio ambiente.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#servicios" class="bg-amber-600 hover:bg-amber-700 text-white px-10 py-4 rounded-full font-bold transition shadow-xl">Ver Catálogo</a>
+                <a href="#construccion" class="bg-white/10 backdrop-blur-md border-2 border-white hover:bg-white hover:text-stone-900 text-white px-10 py-4 rounded-full font-bold transition">Proyectos Eco</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección de Sostenibilidad -->
+    <section id="sostenibilidad" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Monte de eucaliptus renovable" class="rounded-3xl shadow-2xl">
+                        <div class="absolute -bottom-6 -right-6 bg-green-800 text-white p-8 rounded-2xl hidden lg:block shadow-xl max-w-xs">
+                            <i class="fas fa-recycle text-3xl mb-4 text-green-400"></i>
+                            <h4 class="text-lg font-bold mb-2">Huella de Carbono Negativa</h4>
+                            <p class="text-sm text-green-100">La madera captura CO2, convirtiéndose en el material de construcción más amigable con el planeta.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <h2 class="text-green-800 font-bold uppercase tracking-widest text-sm mb-4 flex items-center gap-2">
+                        <span class="w-8 h-px bg-green-800"></span> Construcción del Futuro
+                    </h2>
+                    <h3 class="text-4xl font-bold mb-6 text-stone-800">Un hogar que respeta su origen</h3>
+                    <p class="text-lg text-stone-600 mb-6 leading-relaxed">
+                        En <strong>Euca Troncos</strong>, entendemos que el lujo real es vivir en armonía con el entorno. Por eso, toda nuestra materia prima proviene exclusivamente de <strong>montes implantados y renovables</strong> de la región de Salto Grande.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-8">
+                        <div class="flex flex-col">
+                            <span class="text-amber-600 text-2xl font-bold mb-1">Cero Deforestación</span>
+                            <p class="text-sm text-stone-500">Utilizamos solo madera de eucaliptus grandis proveniente de explotaciones forestales planificadas.</p>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-amber-600 text-2xl font-bold mb-1">Aislación Natural</span>
+                            <p class="text-sm text-stone-500">La madera ofrece una eficiencia térmica superior, reduciendo el consumo energético de la cabaña.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Nuestro Proceso y Productos (ACTUALIZADA) -->
+    <section id="servicios" class="py-24 wood-texture border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 text-center mb-16">
+            <h2 class="text-amber-800 font-bold uppercase tracking-widest text-sm mb-4">Nuestro Proceso</h2>
+            <h3 class="text-4xl md:text-5xl font-bold text-stone-800">Mecanizado de Alta Precisión</h3>
+            <p class="mt-4 text-stone-600 max-w-2xl mx-auto">Transformamos la madera en bruto en piezas de ingeniería estructural con diámetros milimétricamente controlados.</p>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                
+                <!-- Columna Izquierda: Detalles Técnicos -->
+                <div class="space-y-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-amber-100 p-3 rounded-lg text-amber-700">
+                                <i class="fas fa-ruler-combined text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-stone-800 mb-2">Columnas Torneadas</h4>
+                                <p class="text-stone-600 text-sm leading-relaxed">Columnas de diámetros normalizados (de 10cm a 24cm) ideales para estructuras de carga y estética rústica refinada. El mecanizado garantiza que el poste sea perfectamente cilíndrico en toda su extensión.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-amber-100 p-3 rounded-lg text-amber-700">
+                                <i class="fas fa-layer-group text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-stone-800 mb-2">Vigas ESTRUCTURALES</h4>
+                                <p class="text-stone-600 text-sm leading-relaxed">Seleccionamos las mejores piezas para tirantería y vigas maestras. Soportan grandes luces y ofrecen la resistencia necesaria para techos de cabañas de dos plantas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-amber-100 p-3 rounded-lg text-amber-700">
+                                <i class="fas fa-warehouse text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-stone-800 mb-2">Stock Permanente</h4>
+                                <p class="text-stone-600 text-sm leading-relaxed">Contamos con un amplio parque de acopio para responder a pedidos de gran escala de madereras y empresas constructoras de todo el país.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Galería de Productos Mecanizados -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="relative group rounded-2xl overflow-hidden shadow-lg h-80">
+                        <img src="./imagenes/tronco mecanizado.png" alt="Troncos mecanizados de eucaliptus" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 img-overlay-card flex flex-col justify-end p-6">
+                            <h5 class="text-white font-bold">Troncos Mecanizados</h5>
+                            <p class="text-stone-300 text-xs uppercase tracking-widest mt-1">Acopio Normalizado</p>
+                        </div>
+                    </div>
+                    <div class="relative group rounded-2xl overflow-hidden shadow-lg h-80 sm:mt-12">
+                        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Proceso de carpintería y torneado" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 img-overlay-card flex flex-col justify-end p-6">
+                            <h5 class="text-white font-bold">Mecanizado en Planta</h5>
+                            <p class="text-stone-300 text-xs uppercase tracking-widest mt-1">Precisión Milimétrica</p>
+                        </div>
+                    </div>
+                    <div class="relative group rounded-2xl overflow-hidden shadow-lg h-80 sm:-mt-12">
+                        <img src="./imagenes/columnas.jpg" alt="Columnas y vigas de madera" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 img-overlay-card flex flex-col justify-end p-6">
+                            <h5 class="text-white font-bold">Columnas & Vigas</h5>
+                            <p class="text-stone-300 text-xs uppercase tracking-widest mt-1">Uso Estructural</p>
+                        </div>
+                    </div>
+                    <div class="relative group rounded-2xl overflow-hidden shadow-lg h-80">
+                        <img src="./imagenes/monte renovable.jpg" alt="Detalle de madera de eucaliptus" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 img-overlay-card flex flex-col justify-end p-6">
+                            <h5 class="text-white font-bold">Eucaliptus Grandis</h5>
+                            <p class="text-stone-300 text-xs uppercase tracking-widest mt-1">Monte Renovable</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Construcción -->
+    <section id="construccion" class="py-24 bg-stone-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 text-center mb-20">
+            <h2 class="text-amber-500 font-bold uppercase tracking-[0.3em] text-sm mb-4">Arquitectura Bio-Ambiental</h2>
+            <h3 class="text-4xl md:text-6xl font-bold">Obras Llave en Mano</h3>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="group relative overflow-hidden rounded-2xl h-[450px]">
+                <img src="./imagenes/descarga (7).jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
+                    <span class="text-green-400 text-xs font-bold uppercase mb-2 tracking-widest">Residencial</span>
+                    <h4 class="text-2xl font-bold mb-2">Cabañas Ecológicas</h4>
+                    <p class="text-stone-300 text-sm">Viviendas que mantienen el confort térmico natural gracias a la madera.</p>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-2xl h-[450px]">
+                <img src="./imagenes/quincho.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
+                    <span class="text-green-400 text-xs font-bold uppercase mb-2 tracking-widest">Social</span>
+                    <h4 class="text-2xl font-bold mb-2">Quinchos & Galerías</h4>
+                    <p class="text-stone-300 text-sm">Estructuras robustas con vigas mecanizadas de alta resistencia.</p>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-2xl h-[450px]">
+                <img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-8">
+                    <span class="text-green-400 text-xs font-bold uppercase mb-2 tracking-widest">Ecoturismo</span>
+                    <h4 class="text-2xl font-bold mb-2">Complejos Turísticos</h4>
+                    <p class="text-stone-300 text-sm">Construcción sustentable de rápida ejecución para emprendimientos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de Contacto -->
+    <section id="contacto" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="bg-stone-50 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                <div class="md:w-1/3 bg-stone-800 p-12 text-white">
+                    <h3 class="text-3xl font-bold mb-8 text-amber-500">Iniciá tu proyecto eco</h3>
+                    <p class="mb-8 opacity-80 text-sm">Asesoramiento personalizado sobre construcción sustentable y materiales de monte renovable.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-truck text-amber-500"></i>
+                            <span class="text-sm">Envíos a todo el país</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <i class="fas fa-certificate text-amber-500"></i>
+                            <span class="text-sm">Madera de Cultivo</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/3 p-12">
+                    <form class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs uppercase tracking-widest font-bold text-stone-500 mb-2">Perfil del Interesado</label>
+                            <div class="flex flex-wrap gap-4">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="tipo" class="accent-amber-700">
+                                    <span class="text-sm">Particular</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="tipo" class="accent-amber-700">
+                                    <span class="text-sm">Constructor</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="radio" name="tipo" class="accent-amber-700">
+                                    <span class="text-sm">Maderera</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="flex flex-col">
+                            <input type="text" placeholder="Nombre completo" class="bg-transparent border-b border-stone-300 py-3 focus:border-amber-700 outline-none transition">
+                        </div>
+                        <div class="flex flex-col">
+                            <input type="text" placeholder="Localidad de obra" class="bg-transparent border-b border-stone-300 py-3 focus:border-amber-700 outline-none transition">
+                        </div>
+                        <div class="sm:col-span-2 flex flex-col">
+                            <input type="tel" placeholder="WhatsApp / Celular" class="bg-transparent border-b border-stone-300 py-3 focus:border-amber-700 outline-none transition">
+                        </div>
+                        <div class="sm:col-span-2 flex flex-col">
+                            <textarea rows="3" placeholder="Detalles de su pedido (diámetros, m3, etc.)" class="bg-transparent border-b border-stone-300 py-3 focus:border-amber-700 outline-none transition"></textarea>
+                        </div>
+                        <button type="button" class="sm:col-span-2 bg-amber-600 text-white font-bold py-4 rounded-xl hover:bg-amber-700 transition duration-500 shadow-lg">Solicitar Cotización</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-500 py-16 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <div class="flex items-center justify-center md:justify-start space-x-3 mb-6">
+                    <svg class="euca-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="45" r="18" stroke="#f59e0b" stroke-width="3"/>
+                        <circle cx="50" cy="45" r="12" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="2 4"/>
+                        <circle cx="50" cy="45" r="4" fill="#f59e0b"/>
+                        <circle cx="35" cy="72" r="15" stroke="#f59e0b" stroke-width="3" opacity="0.8"/>
+                        <circle cx="35" cy="72" r="2" fill="#f59e0b" opacity="0.8"/>
+                        <circle cx="65" cy="72" r="15" stroke="#f59e0b" stroke-width="3" opacity="0.8"/>
+                        <circle cx="65" cy="72" r="2" fill="#f59e0b" opacity="0.8"/>
+                        <path d="M50 25 L50 10" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <span class="text-white font-bold text-xl uppercase tracking-tighter">EUCA TRONCOS</span>
+                </div>
+                <p class="text-sm">Líderes en construcción sustentable con troncos de eucaliptus de montes implantados. Innovación desde Concordia hacia todo el país.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs text-amber-500">Planta Industrial</h4>
+                <p class="text-sm mb-2">Acceso Sur y Ruta Nacional 14</p>
+                <p class="text-sm">Concordia, Entre Ríos, Argentina</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 uppercase tracking-widest text-xs text-amber-500">Valores Eco</h4>
+                <div class="flex flex-col items-center md:items-start space-y-2 text-xs">
+                    <span class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Montes Renovables</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Trazabilidad Forestal</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-check text-green-500"></i> Bio-Arquitectura</span>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 mt-16 pt-8 border-t border-stone-900 text-[10px] text-center uppercase tracking-widest">
+            &copy; 2024 Euca Troncos S.R.L. - Pasión por la Madera Sustentable
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
